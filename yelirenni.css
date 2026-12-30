@@ -1,0 +1,25 @@
+/* XV Yelirenni — ajustes propios sobre la plantilla 12 */
+.hero-photo { object-position: 38% 50%; }
+.hero-photo-blur { background-position: 40% 60%; }
+.r-arch img { object-position: center 30%; }
+.r-row-place small { font-size: .95rem; font-weight: 500; color: var(--ink-soft); }
+.y-dir { margin-top: .9rem; }
+.y-limite { color: var(--morado); font-weight: 600; margin-top: .4rem; }
+@media (min-width: 900px) { .r-cards { grid-template-columns: repeat(2, minmax(0, 340px)); } }
+/* fotos y videos */
+.y-gal { padding-left: 0 !important; padding-right: 0 !important; overflow: hidden; }
+.y-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px max(8vw, calc(50% - 190px)) 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; outline: 0; }
+.y-track::-webkit-scrollbar { display: none; }
+.y-slide { flex: 0 0 min(84vw, 380px); aspect-ratio: 2 / 3; margin: 0; scroll-snap-align: center; border-radius: 18px; overflow: hidden; background: #2B1E40; box-shadow: 0 0 0 1px rgba(240,217,166,.65), 0 14px 26px -12px rgba(20,8,40,.75); transform: scale(.94); transition: transform .6s ease; }
+.y-slide.on { transform: none; }
+.y-slide img, .y-slide video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.y-dots { display: flex; justify-content: center; gap: 4px; margin-top: .6rem; }
+.y-dots button { width: 28px; height: 28px; border: 0; padding: 0; background: none; cursor: pointer; }
+.y-dots button::before { content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 50%; background: rgba(240,217,166,.4); transition: background .3s, transform .3s; }
+.y-dots button.on::before { background: var(--oro-claro); transform: scale(1.35); }
+/* confirmar */
+.y-wa { text-decoration: none; }
+/* video debajo de la portada */
+.y-video { position: relative; z-index: 2; width: min(74vw, 300px); aspect-ratio: 290 / 430; margin: 3.4rem auto 1.8rem; border-radius: 999px 999px 18px 18px; overflow: hidden; background: #2B1E40; box-shadow: 0 0 0 5px var(--paper-2), 0 0 0 7px var(--oro-2), 0 20px 30px -16px rgba(60,30,90,.55); }
+.y-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.r-flor { top: -1.4rem; left: 2%; width: clamp(54px, 14vw, 84px); }

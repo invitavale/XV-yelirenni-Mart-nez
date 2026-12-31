@@ -437,8 +437,8 @@ document.addEventListener('DOMContentLoaded', () => {
 function openLocation(location) {
     // Silver Club
     const mapsUrls = {
-        ceremony: "https://www.google.com/maps/search/?api=1&query=Silver%20Club%20Sal%C3%B3n%20de%20Eventos%20Santo%20Domingo&query_place_id=ChIJ9fj0p1GJr44Rxgi_UZwkggc",
-        reception: "https://www.google.com/maps/search/?api=1&query=Silver%20Club%20Sal%C3%B3n%20de%20Eventos%20Santo%20Domingo&query_place_id=ChIJ9fj0p1GJr44Rxgi_UZwkggc"
+        ceremony: "https://maps.app.goo.gl/7eW4grvLYLrtXC1j6",
+        reception: "https://maps.app.goo.gl/7eW4grvLYLrtXC1j6"
     };
     const mapsUrl = mapsUrls[location] || mapsUrls.ceremony;
     window.open(mapsUrl, '_blank');

@@ -48,6 +48,33 @@
             if (e[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
         }, { threshold: .15 }).observe(v);
     }
-    function init() { carrusel(); videoPortada(); }
+    function regalos() {
+        var b = document.getElementById('yRegaloBtn'), c = document.getElementById('yBanco');
+        if (!b || !c) return;
+        b.addEventListener('click', function () {
+            c.hidden = !c.hidden;
+            b.setAttribute('aria-expanded', String(!c.hidden));
+            b.textContent = c.hidden ? 'Ver datos bancarios' : 'Ocultar datos';
+        });
+        function respaldo(txt) {
+            var a = document.createElement('textarea'); a.value = txt; a.style.position = 'fixed'; a.style.opacity = '0';
+            document.body.appendChild(a); a.select();
+            var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+            a.remove(); return ok;
+        }
+        c.querySelectorAll('[data-copiar]').forEach(function (k) {
+            var s = k.querySelector('span');
+            function fin(ok) {
+                s.textContent = ok ? 'Copiado' : 'No se copió'; k.classList.toggle('ok', ok);
+                setTimeout(function () { s.textContent = 'Copiar'; k.classList.remove('ok'); }, 2000);
+            }
+            k.addEventListener('click', function () {
+                var t = k.dataset.copiar;
+                if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { fin(true); }, function () { fin(respaldo(t)); });
+                else fin(respaldo(t));
+            });
+        });
+    }
+    function init() { carrusel(); videoPortada(); regalos(); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
